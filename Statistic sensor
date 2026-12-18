@@ -1,0 +1,9 @@
+sensor:
+  - platform: statistics
+    name: "Buitentemperatuur gemiddelde 24 uur"
+    unique_id: buitentemperatuur_gemiddelde_24_uur
+    entity_id: sensor.temperatuur
+    state_characteristic: average_step
+    max_age:
+      hours: 24
+    precision: 1
