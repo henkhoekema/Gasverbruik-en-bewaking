@@ -4,7 +4,7 @@
     initial_state: true
     triggers:
       - trigger: time
-        at: "23:55:00"
+        at: "23:58:00"
     actions:
       - action: input_number.set_value
         entity_id: input_number.gas7
