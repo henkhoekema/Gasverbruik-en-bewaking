@@ -1,7 +1,7 @@
 [Nederlands](README.md) |
 |:---:|
 
-![Version](https://img.shields.io/badge/Version-1.0.0-red)
+![Version](https://img.shields.io/badge/Version-1.1.0-red)
 [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-2026%2B-blue.svg)](https://www.home-assistant.io/)
 [![Automation](https://img.shields.io/badge/Home%20Assistant-Automation-success.svg)](Automations.yaml)
 [![Dashboard](https://img.shields.io/badge/Home%20Assistant-Dashboard-success.svg)](Dashboard.yaml)
@@ -329,13 +329,16 @@ sensor.temperatuur
 ```
 
 Deze kun je bijvoorbeeld gebruiken van Buienradar of een eigen weersensor.
-De temperatuur wordt mee opgeslagen in Google Sheets zodat afwijkend gasverbruik later eenvoudiger verklaard kan worden.
+Om het dagelijkse gasverbruik goed te kunnen vergelijken met de buitentemperatuur, wordt gebruikgemaakt van een voortschrijdend gemiddelde over de afgelopen 24 uur.
+Hiervoor wordt een afzonderlijke Statistics-sensor aangemaakt. Deze berekent een tijdgewogen gemiddelde, waarbij ook rekening wordt gehouden met hoelang een bepaalde temperatuur heeft aangehouden.
+De gemiddelde buitentemperatuur wordt vervolgens dagelijks opgeslagen in Google Sheets.
+Hierdoor kunnen we het gasverbruik eerlijker vergelijken met de weersomstandigheden.
 
 Voorbeelden:
 
-- hoog gasverbruik + lage temperatuur → vaak normaal
-- hoog gasverbruik + hoge temperatuur → mogelijk afwijkend
-- laag gasverbruik + lage temperatuur → efficiënt verwarmgedrag
+- hoog gasverbruik + lage gemiddelde temperatuur → vaak normaal
+- hoog gasverbruik + hoge gemiddelde temperatuur → mogelijk afwijkend
+- laag gasverbruik + lage gemiddelde temperatuur → efficiënt verwarmgedrag
 
 
 # Optionele integraties
@@ -350,7 +353,11 @@ Wordt gebruikt om dagelijks gegevens op te slaan voor:
 - vergelijking per seizoen
 - controle van meldingen
 - historische rapportages
+- vergelijking van gasverbruik met de gemiddelde buitentemperatuur over 24 uur
 
+De dagelijkse registratie bevat onder andere het gasverbruik, het weekgemiddelde, de alarmdrempel, de tellerstand en de gemiddelde buitentemperatuur.
+Door niet alleen het gasverbruik, maar ook de gemiddelde buitentemperatuur te registreren, kunnen we beter beoordelen of een hoger gasverbruik door koudere weersomstandigheden wordt veroorzaakt.
+Deze gegevens kunnen op termijn ook helpen om te beoordelen of de ingestelde alarmfactor van 1,25 goed aansluit bij het verbruikspatroon van de woning.
 Wanneer je Google Sheets niet gebruikt, kun je de logging-automation eenvoudig uitschakelen zonder dat andere functies verloren gaan.
 
 
@@ -549,6 +556,5 @@ Bij het publiceren, verspreiden of delen van deze deze automatisering, of van ge
 Het is niet toegestaan deze automatisering of afgeleide versies als volledig eigen oorspronkelijk werk te presenteren zonder de oorspronkelijke auteur te erkennen.
 
 Deze automatisering wordt aangeboden zonder enige garantie. Gebruik en aanpassing geschieden op eigen risico. Voor zover wettelijk toegestaan aanvaardt de auteur geen aansprakelijkheid voor schade die voortvloeit uit het gebruik of de aanpassing ervan.
-
 
 
