@@ -294,16 +294,16 @@
             Teller: >
               {{ states('counter.gas_boven_gemiddelde_dagen') | int(0) }}
 
-            # De buitentemperatuur is de temperatuur buiten op het moment van meten (einde dag).
-            #   koud → hoger gasverbruik verwacht
-            #   warm → lager gasverbruik verwacht
-            # Zonder temperatuur zie je alleen verbruik, maar niet de oorzaak
-            #   hoog gas + lage temperatuur → normaal gedrag
-            #   hoog gas + hoge temperatuur → verdacht
-            #   laag gas + lage temperatuur → efficiënt gedrag
-            #   laag gas + hoge temperatuur → normaal of standby
+            # Het gemiddelde van de buitentemperatuur over de afgelopen 24 uur.
+            # Hiermee kunnen we het dagelijkse gasverbruik beter vergelijken
+            # met de temperatuur gedurende dezelfde periode.
             Buitentemperatuur: >
-              {{ states('sensor.temperatuur') | float(0) | round(1) }}
+              {% set temp = states('sensor.buitentemperatuur_gemiddelde_24_uur') %}
+              {% if temp not in ['unknown', 'unavailable', 'none', ''] %}
+                {{ temp | float | round(1) }}
+              {% else %}
+                {{ none }}
+              {% endif %}
     trace:
       stored_traces: 10
     mode: single
